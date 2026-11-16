@@ -126,7 +126,7 @@ userRouter
       const hashedNewPassword = await bcrypt.hash(newPassword, 10);
 
       await User.findByIdAndUpdate(
-        req.params.id, 
+        req.user._id, 
         {password: hashedNewPassword}, 
         {new: true}
       );
