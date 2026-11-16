@@ -1,11 +1,10 @@
 import {Schema, model} from "mongoose"
-import crypto from "crypto";
 
 export type IUser = {
-  "name": string,
-  "email": string,
-  "password": string,
-  "accessToken": string,
+  name: string,
+  email: string,
+  password: string,
+  refreshToken?:string,
 };
 
 const userSchema = new Schema<IUser> ({
@@ -23,9 +22,9 @@ const userSchema = new Schema<IUser> ({
     required: true,
     minLength: 5
   },
-  accessToken: {
+  refreshToken: {
     type: String,
-    default: () => crypto.randomBytes(128).toString("hex")
+    select: false,
   }
 });
 
