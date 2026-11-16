@@ -170,7 +170,7 @@ userRouter
       };
 
       const filteredFoundUsers = foundUsers.map((user) => {
-        const { password, accessToken, email, __v, ...safeUser } = user;
+        const { password, refreshToken, email, __v, ...safeUser } = user;
         return safeUser
       }); 
 

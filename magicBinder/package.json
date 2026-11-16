@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "concurrently \"npm run dev --prefix frontEnd\" \"npm run dev --prefix backEnd\""
+    "dev": "concurrently \"npm run dev --prefix frontEnd\" \"npm run dev --prefix backEnd\"",
+    "typecheck": "concurrently \"npm run typecheck --prefix frontEnd\" \"npm run typecheck --prefix backEnd\""
+
   },
   "keywords": [],
   "author": "",
