@@ -8,10 +8,6 @@ if(!secret) {
     throw new Error("JWT_SECRET environment variable is not defined");
 }
 
-if(!accessTokenExpiringTime) {
-    throw new Error("ACCESS_TOKEN_EXPIRES_IN environment variable is not defined");
-}
-
 const JWT_SECRET: string = secret;
 const REFRESH_TOKEN_MILLISECONDS = 7 * 24 * 60 * 60 * 1000;
 const JWT_ALGORITHM = "HS256";
