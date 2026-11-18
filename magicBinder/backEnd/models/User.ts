@@ -5,6 +5,7 @@ export type IUser = {
   email: string,
   password: string,
   refreshToken?:string,
+  refreshTokenExpiresAt?: Date,
 };
 
 const userSchema = new Schema<IUser> ({
@@ -24,6 +25,10 @@ const userSchema = new Schema<IUser> ({
   },
   refreshToken: {
     type: String,
+    select: false,
+  },
+  refreshTokenExpiresAt: {
+    type: Date,
     select: false,
   }
 });
