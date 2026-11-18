@@ -1,9 +1,10 @@
 import { User } from "../models/User";
-import type { SignUpResponse, LoginResponse, GetUserResponse } from "../types/responses";
+import type { SignUpResponse, LoginResponse } from "../types/responses";
 import express, { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import { authenticateUser } from "../middleware/authenticateUser";
 import { requestNotFound, requestUnauthorized, serverError, badRequest} from "../utils/responses";
+import { issueTokens } from "../helperFunctions/issueTokens";
 
 export const userRouter = express.Router();
 
@@ -40,10 +41,12 @@ userRouter
 
       const salt = await bcrypt.genSalt();
       const user = new User({
-        name, 
-        email, 
-        password: await bcrypt.hash(password, salt)
+        name: name, 
+        email: email, 
+        password: await bcrypt.hash(password, salt),
       });
+
+      const userTokens = issueTokens(user);
 
       await user.save();
       res.status(201).json({
@@ -52,29 +55,13 @@ userRouter
         name: name,
         email: email,
         id: user._id,
-        accessToken: user.accessToken,
+        accessToken: userTokens.accessToken,
+        refreshToken: userTokens.refreshToken,
       });
       
     } catch (error) {
       serverError(res, "Could not create user.", error);
     }
-  })
-  .get("/", authenticateUser)
-  .get("/", async (req:Request, res: Response<GetUserResponse>) => {
-    const user = req.user;
-
-    if(!user) {
-      requestNotFound(res, "User not found.");
-      return
-    }
-
-    res.status(200).json({
-      success: true,
-      name: user.name,
-      email: user.email,
-      id: user._id,
-      accessToken: user.accessToken
-    });
   })
   .post("/login", async (req: Request, res: Response<LoginResponse>) => {
     const { email, password } = req.body
@@ -83,15 +70,19 @@ userRouter
       const user = await User.findOne({ email });
 
       if(!user) {
-        requestNotFound(res, "Invalid credentials.")
+      requestUnauthorized(res, "Invalid credentials.");
         return
       }
 
-      const passwordMatch = await bcrypt.compare(password, user.password)
+      const passwordMatch = await bcrypt.compare(password, user.password);
+
       if(!passwordMatch) {
-        requestUnauthorized(res, "Invalid credentials.")
+        requestUnauthorized(res, "Invalid credentials.");
         return
       }
+      
+      const userTokens = issueTokens(user);
+      await user.save();
 
       res.status(200).json({
         success: true,
@@ -99,7 +90,8 @@ userRouter
         name: user.name,
         email: user.email,
         id: user._id,
-        accessToken: user.accessToken
+        accessToken: userTokens.accessToken,
+        refreshToken: userTokens.refreshToken,
       })
 
     } catch (error) {
@@ -125,11 +117,10 @@ userRouter
 
       const hashedNewPassword = await bcrypt.hash(newPassword, 10);
 
-      await User.findByIdAndUpdate(
-        req.user._id, 
-        {password: hashedNewPassword}, 
-        {new: true}
-      );
+      await User.findByIdAndUpdate(req.user._id, { 
+        $set: {password: hashedNewPassword },
+        $unset: { refreshToken: 1, refreshTokenExpiresAt: 1 },
+      });
       
       res.status(200).json({
         message: "Password updated successfully."
