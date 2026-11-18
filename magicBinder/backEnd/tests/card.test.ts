@@ -5,6 +5,7 @@ import { describe, it, expect, beforeAll, afterEach, afterAll, beforeEach } from
 import { app } from "../app";
 import { Card } from "../models/Card";
 import { User, IUser } from "../models/User";
+import { createAccessToken } from "../utils/tokens";
 
 let mongoServer: MongoMemoryServer;
 
@@ -28,13 +29,18 @@ afterAll(async () => {
 describe("POST /cards", () => {
 
   let user: HydratedDocument<IUser>;
+  let accessToken: string;
 
   beforeEach(async () => {
+
     user = await User.create({
       name: "validTestName",
       email: "validTestEmail@test.com",
       password: "validTestPassword123",
     });
+
+    accessToken = createAccessToken(user._id.toString());
+  
   });
 
   const cardBody = {
@@ -144,7 +150,7 @@ describe("POST /cards", () => {
     //Act
     const response = await request(app)
       .post("/cards")
-      .set("Authorization", `Bearer ${user.accessToken}`)
+      .set("Authorization", `Bearer ${accessToken}`)
       .send(cardBody);
 
     //Assert
@@ -163,13 +169,13 @@ describe("POST /cards", () => {
   //Arrange
   await request(app)
     .post("/cards")
-    .set("Authorization", `Bearer ${user.accessToken}`)
+    .set("Authorization", `Bearer ${accessToken}`)
     .send(cardBody);
 
   //Act
   const RepostedCard = await request(app)
     .post("/cards")
-    .set("Authorization", `Bearer ${user.accessToken}`)
+    .set("Authorization", `Bearer ${accessToken}`)
     .send(cardBody);
   const numOfDocuments = await Card.countDocuments();
   //Assert
