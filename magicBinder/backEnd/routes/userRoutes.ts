@@ -3,7 +3,7 @@ import type { SignUpResponse, LoginResponse, RefreshResponse } from "../types/re
 import express, { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import { authenticateUser } from "../middleware/authenticateUser";
-import { noContent, requestUnauthorized, serverError, badRequest} from "../utils/responses";
+import { requestUnauthorized, serverError, badRequest} from "../utils/responses";
 import { issueTokens } from "../helperFunctions/issueTokens";
 import { createAccessToken, createRefreshToken, hashToken } from "../utils/tokens";
 
