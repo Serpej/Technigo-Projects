@@ -1,10 +1,11 @@
 import { User } from "../models/User";
-import type { SignUpResponse, LoginResponse } from "../types/responses";
+import type { SignUpResponse, LoginResponse, RefreshResponse } from "../types/responses";
 import express, { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import { authenticateUser } from "../middleware/authenticateUser";
-import { requestNotFound, requestUnauthorized, serverError, badRequest} from "../utils/responses";
+import { noContent, requestUnauthorized, serverError, badRequest} from "../utils/responses";
 import { issueTokens } from "../helperFunctions/issueTokens";
+import { createAccessToken, createRefreshToken, hashToken } from "../utils/tokens";
 
 export const userRouter = express.Router();
 
@@ -92,10 +93,90 @@ userRouter
         id: user._id,
         accessToken: userTokens.accessToken,
         refreshToken: userTokens.refreshToken,
-      })
+      });
 
     } catch (error) {
       serverError(res, "Server error.", error)
+    }
+  })
+  .post("/refresh", async (req:Request, res:Response<RefreshResponse>) => {
+
+    try {
+
+      const oldRefreshToken  = req.body?.refreshToken;
+
+      if (typeof oldRefreshToken !== "string" || oldRefreshToken.length === 0) {
+        requestUnauthorized(res, "Invalid refresh token.");
+        return
+      }
+
+      const now = new Date();
+      const hashedOldToken = hashToken(oldRefreshToken);
+
+      const newRefreshToken = createRefreshToken();
+
+      const hashedNewRefreshToken = hashToken(newRefreshToken.token);
+      
+      const user = await User.findOneAndUpdate(
+        { 
+          refreshToken: hashedOldToken, 
+          refreshTokenExpiresAt: { $gt: now },
+        },
+        {
+          $set: {
+            refreshToken: hashedNewRefreshToken,
+            refreshTokenExpiresAt: newRefreshToken.expiresAt,
+          },
+        }
+      );
+
+      if(!user) {
+        requestUnauthorized(res, "Invalid refresh token.");
+        return;
+      }
+
+      const accessToken = createAccessToken(user._id.toString());
+
+      res.status(200).json({
+          success: true,
+          message: "Tokens refreshed.",
+          name: user.name,
+          email: user.email,
+          id: user._id,
+          accessToken: accessToken,
+          refreshToken: newRefreshToken.token,
+      });
+
+    } catch (error) {
+      serverError(res, "Server error.", error);
+    }
+
+  })
+  .post("/logout", async (req:Request, res:Response) => {
+
+    try {
+
+      const refreshToken  = req.body?.refreshToken;
+
+      if (typeof refreshToken !== "string" || refreshToken.length === 0) {
+        return res.sendStatus(204);
+      }
+
+      const hashedToken = hashToken(refreshToken);
+      
+      await User.updateOne(
+          { refreshToken: hashedToken }, 
+          { $unset: 
+            { 
+              refreshToken: "", 
+              refreshTokenExpiresAt: "" 
+            } 
+          });
+
+      return res.sendStatus(204);
+
+    } catch (error) {
+      serverError(res, "Server error.", error);
     }
   })
   .patch("/:id", authenticateUser)
@@ -119,7 +200,7 @@ userRouter
 
       await User.findByIdAndUpdate(req.user._id, { 
         $set: {password: hashedNewPassword },
-        $unset: { refreshToken: 1, refreshTokenExpiresAt: 1 },
+        $unset: { refreshToken: "", refreshTokenExpiresAt: "" },
       });
       
       res.status(200).json({
@@ -161,7 +242,7 @@ userRouter
       };
 
       const filteredFoundUsers = foundUsers.map((user) => {
-        const { password, refreshToken, email, __v, ...safeUser } = user;
+        const { password, refreshToken, refreshTokenExpiresAt, email, __v, ...safeUser } = user;
         return safeUser
       }); 
 
