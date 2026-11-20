@@ -8,15 +8,9 @@ export type SignUpResponse = {
   refreshToken: string,
 }
 
-export type LoginResponse = {
-  success: boolean,
-  message: string,
-  name: string,
-  email: string,
-  id: object,
-  accessToken: string,
-  refreshToken: string,
-}
+export type LoginResponse = SignUpResponse
+
+export type RefreshResponse = SignUpResponse
 
 export type GetUserResponse = {
   success: boolean,
