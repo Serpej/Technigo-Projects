@@ -6,13 +6,16 @@
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix frontEnd\" \"npm run dev --prefix backEnd\"",
     "typecheck": "concurrently \"npm run typecheck --prefix frontEnd\" \"npm run typecheck --prefix backEnd\""
-
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
     "concurrently": "^10.0.6"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7"
   }
 }
