@@ -9,7 +9,7 @@ if(!secret) {
 }
 
 const JWT_SECRET: string = secret;
-const REFRESH_TOKEN_MILLISECONDS = 7 * 24 * 60 * 60 * 1000;
+export const REFRESH_TOKEN_MILLISECONDS = 7 * 24 * 60 * 60 * 1000;
 const JWT_ALGORITHM = "HS256";
 
 export const createAccessToken = (userId: string): string => {
