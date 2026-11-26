@@ -6,7 +6,11 @@ import { authenticateUser } from "../middleware/authenticateUser";
 import { requestUnauthorized, serverError, badRequest} from "../utils/responses";
 import { issueTokens } from "../helperFunctions/issueTokens";
 import { createAccessToken, createRefreshToken, hashToken } from "../utils/tokens";
-import { setRefreshTokenCookie } from "../utils/cookies";
+import { 
+  getRefreshTokenCookie, 
+  setRefreshTokenCookie,
+  clearRefreshTokenCookie
+} from "../utils/cookies";
 
 export const userRouter = express.Router();
 
@@ -108,11 +112,12 @@ userRouter
 
     try {
 
-      const oldRefreshToken  = req.body?.refreshToken;
+      const oldRefreshToken  = getRefreshTokenCookie(req);
 
       if (typeof oldRefreshToken !== "string" || oldRefreshToken.length === 0) {
+        clearRefreshTokenCookie(res);
         requestUnauthorized(res, "Invalid refresh token.");
-        return
+        return;
       }
 
       const now = new Date();
@@ -136,6 +141,7 @@ userRouter
       );
 
       if(!user) {
+        clearRefreshTokenCookie(res);
         requestUnauthorized(res, "Invalid refresh token.");
         return;
       }
@@ -143,7 +149,7 @@ userRouter
       const accessToken = createAccessToken(user._id.toString());
 
       setRefreshTokenCookie(res, newRefreshToken.token);
-      
+
       res.status(200).json({
           success: true,
           message: "Tokens refreshed.",
@@ -160,9 +166,11 @@ userRouter
   })
   .post("/logout", async (req:Request, res:Response) => {
 
+    clearRefreshTokenCookie(res);
+
     try {
 
-      const refreshToken  = req.body?.refreshToken;
+      const refreshToken  = getRefreshTokenCookie(req);
 
       if (typeof refreshToken !== "string" || refreshToken.length === 0) {
         return res.sendStatus(204);
@@ -172,12 +180,8 @@ userRouter
       
       await User.updateOne(
           { refreshToken: hashedToken }, 
-          { $unset: 
-            { 
-              refreshToken: "", 
-              refreshTokenExpiresAt: "" 
-            } 
-          });
+          { $unset: { refreshToken: "", refreshTokenExpiresAt: "" } }
+      );
 
       return res.sendStatus(204);
 

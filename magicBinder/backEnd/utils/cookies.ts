@@ -1,4 +1,4 @@
-import type { CookieOptions, Response } from "express";
+import type { CookieOptions, Response, Request } from "express";
 import { REFRESH_TOKEN_MILLISECONDS } from "./tokens";
 
 const REFRESH_TOKEN_COOKIE_NAME = "refreshToken";
@@ -21,4 +21,8 @@ export const setRefreshTokenCookie = (res: Response, token: string): void => {
 
 export const clearRefreshTokenCookie = (res: Response): void => {
   res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, refreshTokenCookieOptions);
+};
+
+export const getRefreshTokenCookie = (req: Request): string | undefined => {
+  return req.cookies?.[REFRESH_TOKEN_COOKIE_NAME];
 };
