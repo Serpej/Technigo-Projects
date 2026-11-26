@@ -6,6 +6,7 @@ import { authenticateUser } from "../middleware/authenticateUser";
 import { requestUnauthorized, serverError, badRequest} from "../utils/responses";
 import { issueTokens } from "../helperFunctions/issueTokens";
 import { createAccessToken, createRefreshToken, hashToken } from "../utils/tokens";
+import { setRefreshTokenCookie } from "../utils/cookies";
 
 export const userRouter = express.Router();
 
@@ -50,6 +51,9 @@ userRouter
       const userTokens = issueTokens(user);
 
       await user.save();
+
+      setRefreshTokenCookie(res, userTokens.refreshToken);
+
       res.status(201).json({
         success: true,
         message: "User created",
@@ -57,7 +61,6 @@ userRouter
         email: email,
         id: user._id,
         accessToken: userTokens.accessToken,
-        refreshToken: userTokens.refreshToken,
       });
       
     } catch (error) {
@@ -83,7 +86,10 @@ userRouter
       }
       
       const userTokens = issueTokens(user);
+
       await user.save();
+
+      setRefreshTokenCookie(res, userTokens.refreshToken);
 
       res.status(200).json({
         success: true,
@@ -92,7 +98,6 @@ userRouter
         email: user.email,
         id: user._id,
         accessToken: userTokens.accessToken,
-        refreshToken: userTokens.refreshToken,
       });
 
     } catch (error) {
@@ -137,6 +142,8 @@ userRouter
 
       const accessToken = createAccessToken(user._id.toString());
 
+      setRefreshTokenCookie(res, newRefreshToken.token);
+      
       res.status(200).json({
           success: true,
           message: "Tokens refreshed.",
@@ -144,7 +151,6 @@ userRouter
           email: user.email,
           id: user._id,
           accessToken: accessToken,
-          refreshToken: newRefreshToken.token,
       });
 
     } catch (error) {
