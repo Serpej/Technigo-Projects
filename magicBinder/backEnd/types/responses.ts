@@ -5,7 +5,6 @@ export type SignUpResponse = {
   email: string,
   id: object,
   accessToken: string,
-  refreshToken: string,
 }
 
 export type LoginResponse = SignUpResponse
