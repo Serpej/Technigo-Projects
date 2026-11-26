@@ -1,8 +1,9 @@
 const BASE_URL = `${import.meta.env.VITE_API_URL}`;
 
 export const fetchSignUpResponse = async (name: string, email:string, password: string) => {
-const options = {
+const options: RequestInit = {
   method: "POST",
+  credentials: "include",
   headers: {
     "Accept": "application/json",
     "Content-Type": "application/json"
