@@ -28,7 +28,7 @@ export const fetchLoginResponse = async (email:string, password: string) => {
     return jsonData;
 
   } catch (error) {
-    console.log("Error:" + error);
+    console.error("Error:" + error);
     throw error;
   }
 }

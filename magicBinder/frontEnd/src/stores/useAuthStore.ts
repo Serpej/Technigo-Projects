@@ -10,5 +10,5 @@ export const useAuthStore = create<UserAuth>((set) => ({
   setUserId: (newId: string) => set({userId: newId}),
   userEmail: "",
   setUserEmail: (newEmail: string) => set({userEmail: newEmail}),
-  logOutUser: () => set({accessToken: "", userName: "", userEmail: ""})
+  logOutUser: () => set({accessToken: "", userName: "", userId: "", userEmail: ""})
 }))
