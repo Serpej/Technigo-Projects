@@ -1,3 +1,4 @@
+import { authFetch } from "../helperFunctions/authFetch";
 import type { AddCardToBinder } from "../types/responses";
 
 const BASE_URL = `${import.meta.env.VITE_API_URL}`;
@@ -8,15 +9,14 @@ export const fetchCardToBinderResponse = async (
   cardId: string,
   condition: string,
   amount: number,
-  accessToken: string
+  _accessToken: string
 ) => {
 
-  const options = {
+  const options: RequestInit = {
     method: "POST",
     headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${accessToken}`
     },
     body: JSON.stringify({
       _id: cardId,
@@ -26,7 +26,7 @@ export const fetchCardToBinderResponse = async (
   }
 
   try {
-    const response = await fetch(`${BASE_URL}/binders/${binderName}/cards`, options);
+    const response = await authFetch(`${BASE_URL}/binders/${binderName}/cards`, options);
 
     if(!response.ok) {
       const errorData = await response.json();

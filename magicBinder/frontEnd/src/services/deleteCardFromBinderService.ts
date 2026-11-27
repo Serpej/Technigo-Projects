@@ -1,3 +1,4 @@
+import { authFetch } from "../helperFunctions/authFetch";
 import type { DeleteCardFromBinder } from "../types/responses";
 
 const BASE_URL = `${import.meta.env.VITE_API_URL}`;
@@ -5,15 +6,14 @@ const BASE_URL = `${import.meta.env.VITE_API_URL}`;
 export const deleteCardFromBinderResponse = async (
   binderName: string,
   cardId: string,
-  accessToken: string
+  _accessToken: string
 ) => {
 
-  const options = {
+  const options: RequestInit = {
     method: "DELETE",
     headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${accessToken}`
     },
     body: JSON.stringify({
       binderName: binderName,
@@ -22,7 +22,7 @@ export const deleteCardFromBinderResponse = async (
   }
 
   try {
-    const response = await fetch(`${BASE_URL}/binders/${binderName}/cards/${cardId}`, options);
+    const response = await authFetch(`${BASE_URL}/binders/${binderName}/cards/${cardId}`, options);
 
     if(!response.ok) {
       const errorData = await response.json();

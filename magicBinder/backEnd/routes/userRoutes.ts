@@ -193,7 +193,7 @@ userRouter
   .patch("/:id", async (req:Request, res:Response) => {
 
     if (!req.user) {
-      requestUnauthorized(res, "Update failed.");
+      serverError(res, "Update failed.");
       return
     }
 
@@ -202,7 +202,7 @@ userRouter
       const newPassword = req.body.newPassword;
 
       if(!await bcrypt.compare(oldPassword, req.user.password)) {
-        requestUnauthorized(res, "Update failed.");
+        badRequest(res, "Old password is incorrect.");
         return
       }
 
@@ -227,9 +227,7 @@ userRouter
   .get("/:userName", async (req: Request, res: Response) => {
     
     if (!req.user) {
-
-      requestUnauthorized(res, "Update failed.");
-
+      serverError(res, "Server error.");
       return
     };
 

@@ -1,3 +1,4 @@
+import { authFetch } from "../helperFunctions/authFetch";
 const BASE_URL = `${import.meta.env.VITE_API_URL}`;
 
 import type { UpdateBinder } from "../types/responses";
@@ -5,17 +6,16 @@ import type { UpdateBinder } from "../types/responses";
 
 export const  updateBinderServiceResponse = async (
   binderName: string,
-  accessToken: string,
+  _accessToken: string,
   newBinderImage: string
 ) => {
 try {
 
-      const options = {
+      const options: RequestInit = {
         method: "PATCH",
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${accessToken}` 
         },
         body: JSON.stringify({
           binderName,
@@ -23,7 +23,7 @@ try {
         })
       }
 
-      const response = await fetch(`${BASE_URL}/binders/${binderName}`, options);
+      const response = await authFetch(`${BASE_URL}/binders/${binderName}`, options);
 
       if(!response.ok) {
         const errorData = await response.json();

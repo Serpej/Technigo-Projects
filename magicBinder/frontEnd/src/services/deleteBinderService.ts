@@ -1,18 +1,18 @@
+import { authFetch } from "../helperFunctions/authFetch";
 import type { DeleteBinder } from "../types/responses";
 
 const BASE_URL = `${import.meta.env.VITE_API_URL}`;
 
 export const deleteBinderResponse = async (
   binderName: string,
-  accessToken: string
+  _accessToken: string
 ) => {
 
-  const options = {
+  const options: RequestInit = {
     method: "DELETE",
     headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${accessToken}`
     },
     body: JSON.stringify({
       binderName: binderName,
@@ -20,7 +20,7 @@ export const deleteBinderResponse = async (
   }
 
   try {
-    const response = await fetch(`${BASE_URL}/binders/${binderName}`, options);
+    const response = await authFetch(`${BASE_URL}/binders/${binderName}`, options);
 
     if(!response.ok) {
       const errorData = await response.json();
