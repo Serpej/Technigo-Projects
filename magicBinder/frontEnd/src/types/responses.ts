@@ -45,3 +45,12 @@ export type GetUserSearchResponse = {
     _id: string
   }[]
 }
+
+export type RefreshResponse = {
+  success: boolean,
+  message: string,
+  name: string,
+  email: string,
+  id: string,
+  accessToken: string,
+}
