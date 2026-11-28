@@ -15,7 +15,6 @@ import  { handleFetchOtherUserBinderCards } from "../helperFunctions/handleFetch
 export const Binder = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const accesstoken = useAuthStore(state => state.accessToken);
   const loggedInUser = useAuthStore(state => state.userId);
   const loggedInUsersBinderName = useBinderCardsStore(state => state.binderName);
   const cards = useBinderCardsStore(state => state.cards);
@@ -36,12 +35,12 @@ export const Binder = () => {
 
       if(userId === loggedInUser) {
 
-        await handleFetchBinderCards(binderId, accesstoken);
+        await handleFetchBinderCards(binderId);
         setBinderName(loggedInUsersBinderName);
 
       } else {
 
-        const binder = await handleFetchOtherUserBinderCards(accesstoken, userId, binderId);
+        const binder = await handleFetchOtherUserBinderCards(userId, binderId);
         
         if(!binder) {
           return 
@@ -60,8 +59,7 @@ export const Binder = () => {
       fecthBinderCards();
     }
   
-  },[accesstoken,
-     userId,
+  },[userId,
      binderId,
      loggedInUser,
      loggedInUsersBinderName,
@@ -100,7 +98,6 @@ export const Binder = () => {
       >
         <SearchBar
           className="col-start-1 row-start-1"
-          accessToken= {accesstoken}
         />
         <PageBackground
           className="col-start-1 row-start-2"
@@ -130,7 +127,7 @@ export const Binder = () => {
                   </button>
                   {!otherUsersBinder && <button
                     className="bg-bright-purple/80 hover:bg-bright-purple border-2 border-deep-hero-blue/80 shadow-2xl px-2 py-1 m-1 rounded-sm cursor-pointer transition delay-80 hover:scale-105 hover:font-medium"
-                    onClick={(e) => handleDeleteBinder(e, binderName, accesstoken, navigate)}
+                    onClick={(e) => handleDeleteBinder(e, binderName, navigate)}
                   >
                     Delete Binder
                   </button>}

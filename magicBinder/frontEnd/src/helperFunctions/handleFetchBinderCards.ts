@@ -16,11 +16,10 @@ const isKnownCardType = (card: PopulatedScryfallCard): card is PopulatedScryfall
 
 
 export const handleFetchBinderCards = async (
-  binderId: string,
-  accesstoken: string
+  binderId: string
 ): Promise<{ binderName: string, filteredCardArray: FullUserCard[] } | null> => {
 
-    const cardSummariesFromBinder = await fetchBinderCardSummaryService(binderId, accesstoken);
+    const cardSummariesFromBinder = await fetchBinderCardSummaryService(binderId);
 
     if(!cardSummariesFromBinder) {
       return null;

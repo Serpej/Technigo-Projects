@@ -6,7 +6,9 @@ import { DropDownMenu } from "./DropDownMenu";
 
 
 export const NavBar = () => {
-  const { accessToken } = useAuthStore();
+
+  const accessToken = useAuthStore((state) => Boolean(state.accessToken))
+  
   return(
     <div>
       <div

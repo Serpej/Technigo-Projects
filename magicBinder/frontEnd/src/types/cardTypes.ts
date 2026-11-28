@@ -169,7 +169,7 @@ export type CardsStoreType = {
   binderName: string,
   cards: FullUserCard[],
   setCards: (newCards: FullUserCard[]) =>  void,
-  handleFetchBinderCards: (binderId: string, accessToken: string) =>  Promise<boolean | undefined>,
+  handleFetchBinderCards: (binderId: string) =>  Promise<boolean | undefined>,
   removeCard: (cardId: string) => void
 }
 

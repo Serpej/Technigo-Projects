@@ -5,7 +5,6 @@ export const DeleteCardButton = (
   {
     binderName,
     cardId,
-    accessToken,
     setMessage,
     navigate,
   }: CardDetailsDeleteButtonProps
@@ -19,7 +18,7 @@ export const DeleteCardButton = (
           type="button"
           onClick={async (e) => {
 
-            const message = await handleDeleteCardFromBinder(e, binderName, cardId, accessToken)
+            const message = await handleDeleteCardFromBinder(e, binderName, cardId)
             if(!message){
               return
             }

@@ -1,4 +1,4 @@
-import { fetchOtherUsersBinderCards } from "../services/fetchOtherUsersBinderCards";
+import { fetchOtherUsersBinderCards } from "../services/fetchOtherUsersBinderCardsService";
 import type { FullUserCard, PopulatedScryfallCard } from "../types/cardTypes";
 
 const isKnownCardType = (card: PopulatedScryfallCard): card is PopulatedScryfallCard => {
@@ -14,7 +14,6 @@ const isKnownCardType = (card: PopulatedScryfallCard): card is PopulatedScryfall
 };
 
 export const handleFetchOtherUserBinderCards = async (
-  accessToken: string,
   otherUsersId: string,
   binderId: string,
  ): Promise<{ binderName: string, cardArray: FullUserCard[] } | null> => {
@@ -22,7 +21,6 @@ export const handleFetchOtherUserBinderCards = async (
   try {
 
     const cardSummariesFromBinder = await fetchOtherUsersBinderCards(
-      accessToken,
       otherUsersId,
       binderId,
     );

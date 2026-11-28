@@ -1,7 +1,7 @@
 import { useLocation, useNavigate, NavLink } from "react-router-dom";
 import type { CardDetailsState, ScryfallCard } from "../types/cardTypes";
 import type { OtherUsersCards } from "../types/responses";
-import { fetchCardPrint } from "../services/fetchCardPrint";
+import { fetchCardPrint } from "../services/fetchCardPrintService";
 import React, { useEffect, useState } from "react";
 import { useAuthStore } from "../stores/useAuthStore";
 import { useBinderStore } from "../stores/useBinderStore";
@@ -40,7 +40,7 @@ export const CardDetails = () => {
   const [hasFetchedCard, sethasFetchedCard] = useState<boolean>(false);
   const [otherUsersCards, setOtherUsersCards] = useState<OtherUsersCards[]>([]);
 
-  const accessToken = useAuthStore(state => state.accessToken);
+  const isLoggedIn = useAuthStore(state => Boolean(state.accessToken));
   const binders = useBinderStore(state => state.binders);
   const fetchBinders = useBinderStore(state => state.fetchBinders);
   const setMessage = useMessageStore(state => state.setMessage);
@@ -72,13 +72,13 @@ export const CardDetails = () => {
 
   useEffect(() => {
 
-    if(!accessToken) {
+    if(!isLoggedIn) {
       return
     }
 
     const getBindersFromGlobalState = async () => {
 
-      const fetchedBinders = await fetchBinders(accessToken);
+      const fetchedBinders = await fetchBinders();
 
       if(!fetchedBinders){
         return
@@ -91,7 +91,7 @@ export const CardDetails = () => {
       getBindersFromGlobalState();
     }
 
-  },[accessToken, fetchBinders, hasFetchedBinders])
+  },[fetchBinders, hasFetchedBinders])
 
   useEffect(() => {
 
@@ -236,7 +236,6 @@ export const CardDetails = () => {
                       cardId= {fetchedChosenCard.id}
                       condition= {condition}
                       amount= {amount}
-                      accessToken= {accessToken}
                       setMessage= {setMessage}
                       binders= {binders}
                     />
@@ -249,7 +248,6 @@ export const CardDetails = () => {
                     <DeleteCardButton
                       binderName= {binderName}
                       cardId= {card._id}
-                      accessToken= {accessToken}
                       setMessage= {setMessage}
                       binders= {binders}
                       navigate= {navigate}
@@ -261,7 +259,7 @@ export const CardDetails = () => {
                   source === "binder" &&
                     <button
                       className="cursor-pointer bg-bright-purple/80 hover:bg-bright-purple border-2 border-deep-hero-blue/80 shadow-2xl px-2 py-1 rounded-sm transition delay-80 hover:scale-105"
-                      onClick={(e) => handleSetBinderImage(e, setBinderImage, updateBinderImage, imageUris.art_crop, setMessage, accessToken, binderName)}
+                      onClick={(e) => handleSetBinderImage(e, setBinderImage, updateBinderImage, imageUris.art_crop, setMessage, binderName)}
                     >
                       Set Binder Image
                     </button>

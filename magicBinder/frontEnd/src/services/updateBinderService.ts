@@ -6,7 +6,6 @@ import type { UpdateBinder } from "../types/responses";
 
 export const  updateBinderServiceResponse = async (
   binderName: string,
-  _accessToken: string,
   newBinderImage: string
 ) => {
 try {

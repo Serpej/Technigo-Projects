@@ -1,5 +1,5 @@
 import type { NavigateFunction } from "react-router-dom";
-import { fetchLoginResponse } from "../services/LoginService";
+import { fetchLoginResponse } from "../services/loginService";
 import { useAuthStore } from "../stores/useAuthStore";
 
 export const onLoginSubmit = async (

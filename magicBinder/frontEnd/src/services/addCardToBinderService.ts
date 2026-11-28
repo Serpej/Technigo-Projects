@@ -9,7 +9,6 @@ export const fetchCardToBinderResponse = async (
   cardId: string,
   condition: string,
   amount: number,
-  _accessToken: string
 ) => {
 
   const options: RequestInit = {

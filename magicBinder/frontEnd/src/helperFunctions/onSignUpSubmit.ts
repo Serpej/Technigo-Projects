@@ -1,5 +1,5 @@
 import type { NavigateFunction } from "react-router-dom";
-import { fetchSignUpResponse } from "../services/SignUpService";
+import { fetchSignUpResponse } from "../services/signUpService";
 import { useAuthStore } from "../stores/useAuthStore";
 
 

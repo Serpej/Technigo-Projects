@@ -8,7 +8,6 @@ export const handleAddToBinder = async  (
   cardId: string,
   condition: string,
   amount: number,
-  accessToken: string,
 ): Promise<string | null >=> {
   e.preventDefault();
   
@@ -19,9 +18,9 @@ export const handleAddToBinder = async  (
       return null
     }
 
-    const postCardResponse: PostCardResponse = await addCardToDataBaseService(cardResponse, accessToken);
+    const postCardResponse: PostCardResponse = await addCardToDataBaseService(cardResponse);
     
-    const response = await fetchCardToBinderResponse(binderName ,postCardResponse._id, condition, amount, accessToken);
+    const response = await fetchCardToBinderResponse(binderName ,postCardResponse._id, condition, amount);
 
     if(!response) {
       return null

@@ -10,7 +10,6 @@ export const NewBinder = () => {
   const navigate = useNavigate();
   const userId = useAuthStore((state) => state.userId);
   const userName = useAuthStore((state) => state.userName);
-  const accessToken = useAuthStore((state) => state.accessToken);
 
   return(
     <div
@@ -27,7 +26,6 @@ export const NewBinder = () => {
               e, 
               binderName, 
               userId,
-              accessToken,
               userName, 
               navigate
             )}

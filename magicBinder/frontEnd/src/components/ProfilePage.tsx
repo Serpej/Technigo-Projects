@@ -16,7 +16,6 @@ export const ProfilePage = (
 ) => {
   const user = useAuthStore((state) => state.userName);
   const userId = useAuthStore((state) => state.userId);
-  const accessToken = useAuthStore((state) => state.accessToken);
   const fetchBinders = useBinderStore(state  =>  state.fetchBinders);
   const userBinders = useBinderStore(state  =>  state.binders);
   const binderImage = useBinderStore(state => state.binderImage);
@@ -44,10 +43,7 @@ export const ProfilePage = (
 
         if(otherUsers_Id) {
 
-          const result = await handleOtherUsersBinders(
-            accessToken,
-            otherUsers_Id
-          );
+          const result = await handleOtherUsersBinders(otherUsers_Id);
 
           if(!result || !result.success) {
             setIsLoading(false);
@@ -64,7 +60,7 @@ export const ProfilePage = (
         
         } else {
 
-          const result = await fetchBinders(accessToken);
+          const result = await fetchBinders();
      
           if(!result) {
             setIsLoading(false);
@@ -80,8 +76,7 @@ export const ProfilePage = (
     };
 
     fetchData();
-  }, [accessToken, 
-      fetchBinders, 
+  }, [fetchBinders, 
       binderImage,
       otherUsers_Id,
       user]);
@@ -144,7 +139,6 @@ export const ProfilePage = (
       >
         <SearchBar
           className="col-start-1 row-start-1"
-          accessToken= {accessToken}
         />
         <PageBackground
           className="col-start-1 row-start-2"

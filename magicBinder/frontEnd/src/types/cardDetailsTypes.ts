@@ -17,7 +17,6 @@ export type CardDetailsAddButtonProps = {
   cardId: string,
   condition: string,
   amount: number,
-  accessToken: string,
   setMessage: (message:string) => void,
   binders: cardBinderSummary[]
 }
@@ -25,7 +24,6 @@ export type CardDetailsAddButtonProps = {
 export type CardDetailsDeleteButtonProps = {
   binderName: string,
   cardId: string,
-  accessToken: string,
   setMessage: (message:string) => void,
   binders: cardBinderSummary[],
   navigate: NavigateFunction

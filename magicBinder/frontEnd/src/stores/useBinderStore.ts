@@ -1,15 +1,13 @@
 import { create } from "zustand";
-import { fetchBindersResponse } from "../services/fetchBinders";
+import { fetchBindersResponse } from "../services/fetchBindersService";
 import type { binderStoreType, cardBinderSummary } from "../types/binderTypes";
 import { updateBinderServiceResponse } from "../services/updateBinderService";
 
 export const useBinderStore = create<binderStoreType>((set) => ({ 
   binders: [],
-  fetchBinders: async ( accessToken: string ) => {
+  fetchBinders: async () => {
     try {
-
-      const fetchedBinders = await fetchBindersResponse(accessToken);
-
+      const fetchedBinders = await fetchBindersResponse();
 
       if(!fetchedBinders || !fetchedBinders.success) {
         return false
@@ -32,13 +30,12 @@ export const useBinderStore = create<binderStoreType>((set) => ({
   binderImage: "",
   setBinderImage: (newBinderImage: string) => set({ binderImage: newBinderImage }),
   updateBinderImage: async (
-    binderName: string, 
-    accessToken: string, 
+    binderName: string,
     newBinderImage: string,
     setMessage: (newMessage: string) => void,
   ) => {
     try {
-      const response = await updateBinderServiceResponse(binderName, accessToken, newBinderImage);
+      const response = await updateBinderServiceResponse(binderName, newBinderImage);
 
       if(!response) {
         return

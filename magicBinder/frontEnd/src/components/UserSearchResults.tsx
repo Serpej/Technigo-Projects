@@ -2,7 +2,6 @@ import { PageBackground } from "./PageBackground";
 import { NavLink, useSearchParams } from "react-router-dom";
 import { SearchBar } from "./SearchBar";
 import deltaBackground2 from "../assets/deltaBackground2.jpg";
-import { useAuthStore } from "../stores/useAuthStore";
 import type { user } from "../types/userTypes";
 import { handleUserSearch } from "../helperFunctions/handleUserSearch";
 import { useEffect, useState } from "react";
@@ -13,7 +12,6 @@ export const UserSearchResults = () => {
 
   const [searchParams] = useSearchParams();
   const query = searchParams.get("q");
-  const accessToken = useAuthStore((state) => state.accessToken);
   const [users, setUsers] = useState<user[]>([]);
   const setMessage = useMessageStore(state => state.setMessage);
 
@@ -57,7 +55,6 @@ export const UserSearchResults = () => {
       >
         <SearchBar
           className="grid col-start-1 row-start-1"
-          accessToken= {accessToken}
         />
         <div
           className="grid col-start-1 row-start-2 grid-cols-[80vw] grid-rows-[80vh] place-content-center h-full"
