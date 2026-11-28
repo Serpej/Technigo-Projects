@@ -5,14 +5,13 @@ export const handleDeleteCardFromBinder = async (
   e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   binderName: string,
   cardId: string,
-  accessToken: string,
 ) => {
 
   e.preventDefault();
 
   try {
 
-    const response = await deleteCardFromBinderResponse(binderName, cardId, accessToken);
+    const response = await deleteCardFromBinderResponse(binderName, cardId);
 
     if(!response) {
       return null;

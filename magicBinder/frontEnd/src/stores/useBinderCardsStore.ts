@@ -6,11 +6,11 @@ export const useBinderCardsStore = create<CardsStoreType>((set) => ({
   binderName: "",
   cards: [],
   setCards: (newCards) => set(() => ({ cards: newCards })),
-  handleFetchBinderCards: async (binderId, accessToken) => {
+  handleFetchBinderCards: async (binderId) => {
 
     try {
 
-      const fetchedCards = await handleFetchBinderCards(binderId, accessToken);
+      const fetchedCards = await handleFetchBinderCards(binderId);
 
       if(!fetchedCards) {
         return false

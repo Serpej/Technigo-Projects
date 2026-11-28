@@ -7,7 +7,6 @@ export const handleCreateBinder = async (
   event:React.ChangeEvent<HTMLFormElement>,
   binderName: string,
   userId: string,
-  accessToken: string,
   userName: string,
   navigate: NavigateFunction,
 ) => {
@@ -15,7 +14,7 @@ export const handleCreateBinder = async (
 
   try {
 
-    const response = await createBinderService(binderName, userId, accessToken);
+    const response = await createBinderService(binderName, userId);
 
     useBinderStore.getState().addBinder({ name: binderName , _id: response.binderId, binderImage: "", userName: userName });
 

@@ -3,7 +3,7 @@ import type {cardBinderResult, cardBinderSearchSuccessfull, cardBinderSearchEmpt
 
 const BASE_URL = `${import.meta.env.VITE_API_URL}`;
 
-export const fetchBindersResponse = async (_accessToken: string):Promise<cardBinderResult | undefined> => {
+export const fetchBindersResponse = async ():Promise<cardBinderResult | undefined> => {
   
   const options: RequestInit = {
     method: "GET",

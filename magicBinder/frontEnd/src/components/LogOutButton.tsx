@@ -1,6 +1,6 @@
  import { useNavigate } from "react-router-dom";
  import { useAuthStore } from "../stores/useAuthStore";
- import { logoutService } from "../services/LogoutService";
+ import { logoutService } from "../services/logoutService";
 
 export const LogOutButton = () => {
   const logOutUser = useAuthStore((state) => state.logOutUser);

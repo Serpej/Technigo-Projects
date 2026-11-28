@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useAuthStore } from "../stores/useAuthStore";
 import Search from "../assets/Search.svg?react";
 import { handleNaigateCardSearch } from "../helperFunctions/handleNaigateCardSearch";
 import { handleNavigateUserSearch } from "../helperFunctions/handleNavigateUserSearch";
@@ -7,33 +8,18 @@ import { useNavigate } from "react-router-dom";
 
 interface SearchProps {
   className: string;
-  accessToken: string;
 }
 
 export const SearchBar = ({
     className,
-    accessToken
   }: SearchProps
  ) => {
   const [query, setQuery] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [searchType, setSearchType] = useState<boolean>(true);
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+  const isLoggedIn = useAuthStore((state) => Boolean(state.accessToken));
   const inputRef =  useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
-
-    useEffect(() => {
-      
-      if(!accessToken) {
-        return
-      }
-
-      const setToLoggedIn = () => {
-        setIsLoggedIn(true);
-      }
-      setToLoggedIn();
-
-    }, [accessToken]);
 
   return(
   <div

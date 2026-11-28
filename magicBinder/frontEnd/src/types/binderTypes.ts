@@ -2,13 +2,12 @@ import type { PopulatedScryfallCard } from "./cardTypes";
 
 export type binderStoreType = {
   "binders": cardBinderSummary[],
-  fetchBinders: (accessToken: string) =>  Promise<boolean | undefined>,
+  fetchBinders: () =>  Promise<boolean | undefined>,
   addBinder: (binder: cardBinderSummary) => void,
   "binderImage": string,
   setBinderImage: (newBinderImage: string) => void,
   updateBinderImage: (
-    binderName: string, 
-    accessToken: string, 
+    binderName: string,
     newBinderImage: string,
     setMessage: (newMessage: string) => void,) => Promise<boolean | undefined>,
 }

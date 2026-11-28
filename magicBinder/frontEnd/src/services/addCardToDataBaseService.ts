@@ -5,7 +5,6 @@ const BASE_URL = `${import.meta.env.VITE_API_URL}`;
 
 export const addCardToDataBaseService = async (
   cardObject: ScryfallCard,
-  _accessToken: string
 ) => {
 
   const options: RequestInit = {

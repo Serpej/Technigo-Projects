@@ -6,7 +6,6 @@ const BASE_URL = `${import.meta.env.VITE_API_URL}`;
 export const deleteCardFromBinderResponse = async (
   binderName: string,
   cardId: string,
-  _accessToken: string
 ) => {
 
   const options: RequestInit = {

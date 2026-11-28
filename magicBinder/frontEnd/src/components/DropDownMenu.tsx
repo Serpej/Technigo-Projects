@@ -27,7 +27,7 @@ export const DropDownMenu = () => {
     };
   },[isOpen]);
 
-  const { accessToken } =  useAuthStore()
+  const accessToken = useAuthStore((state) => Boolean(state.accessToken));
 
   return(
     <div

@@ -4,14 +4,13 @@ import { deleteBinderResponse } from "../services/deleteBinderService";
 export const handleDeleteBinder = async (
   event: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   binderName: string,
-  accessToken: string,
   navigate: NavigateFunction,
 ) => {
   event.preventDefault();
 
   try {
 
-    const response = await deleteBinderResponse(binderName, accessToken);
+    const response = await deleteBinderResponse(binderName);
 
     navigate("/profilepage");
 

@@ -4,7 +4,6 @@ import type {cardBinderResult, cardBinderSearchSuccessfull, cardBinderSearchEmpt
 const BASE_URL = `${import.meta.env.VITE_API_URL}`;
 
 export const fetchOtherUsersBinders = async (
-  _accessToken: string,
   otherUser_Id: string
 ): Promise<cardBinderResult | undefined> => {
 
